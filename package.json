@@ -1,0 +1,28 @@
+{
+  "name": "example-solid-ssg",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server",
+    "build": "npm run build:client && npm run build:server",
+    "build:client": "vite build --outDir dist/client --ssrManifest .vite/ssr-manifest.json",
+    "build:server": "vite build --outDir dist/server --ssr src/entry-server.tsx",
+    "generate": "vite build --outDir dist/static --ssrManifest .vite/ssr-manifest.json && npm run build:server && node prerender",
+    "preview": "cross-env NODE_ENV=production node server"
+  },
+  "dependencies": {
+    "@solidjs/router": "^0.15.4",
+    "compression": "^1.8.1",
+    "express": "^5.2.1",
+    "sirv": "^3.0.2",
+    "solid-js": "^1.9.11"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "cross-env": "^10.1.0",
+    "vite": "^7.3.1",
+    "vite-plugin-solid": "^2.11.10"
+  },
+  "packageManager": "pnpm@10.29.3+sha512.498e1fb4cca5aa06c1dcf2611e6fafc50972ffe7189998c409e90de74566444298ffe43e6cd2acdc775ba1aa7cc5e092a8b7054c811ba8c5770f84693d33d2dc"
+}
